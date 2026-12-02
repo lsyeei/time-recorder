@@ -1,0 +1,21 @@
+npm WARN tar TAR_ENTRY_ERROR EPERM: operation not permitted, unlink 'e:\project\time-recorder-master\node_modules\expect-type\README.md.DELETE.dec8f1d6c271ef40f13f79f5397d26c3'
+npm WARN tar TAR_ENTRY_ERROR EPERM: operation not permitted, unlink 'e:\project\time-recorder-master\node_modules\@vitest\expect\dist\index.js.DELETE.b5c264f6a6d5d2b831a8302a98495623'
+npm WARN tar TAR_ENTRY_ERROR EPERM: operation not permitted, unlink 'e:\project\time-recorder-master\node_modules\vite-node\dist\source-map.mjs.DELETE.2df5f146fc8b65efa448ceb523b9d5c0'
+npm WARN tar TAR_ENTRY_ERROR EPERM: operation not permitted, unlink 'e:\project\time-recorder-master\node_modules\vitest\dist\chunks\cli-api.DqsSTaIi.js.DELETE.f44a3456d632f7fea6967c0b92e3aedc'
+npm WARN tar TAR_ENTRY_ERROR EPERM: operation not permitted, unlink 'e:\project\time-recorder-master\node_modules\postcss\lib\input.js.DELETE.8bc7ce708a7d88bcaad2ebcc16e71ab6'
+npm WARN tar TAR_ENTRY_ERROR EPERM: operation not permitted, unlink 'e:\project\time-recorder-master\node_modules\vitest\dist\chunks\resolveConfig.rBxzbVsl.js.DELETE.4715a491895e03b8fa258ab59e5ebb77'
+
+added 6 packages, removed 38 packages, changed 23 packages, and audited 61 packages in 21s
+
+12 packages are looking for funding
+  run `npm fund` for details
+
+8 vulnerabilities (5 moderate, 1 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.

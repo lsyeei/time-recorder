@@ -1,0 +1,22 @@
+
+> time-recorder@1.0.6 test
+> vitest run "tests/idgen.test.ts"
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Startup Error [27m[22m⎯⎯⎯⎯⎯⎯⎯⎯[39m
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'e:\project\time-recorder-master\node_modules\vitest\dist\chunks\cli-api.DqsSTaIi.js' imported from e:\project\time-recorder-master\node_modules\vitest\dist\chunks\cac.CB_9Zo9Q.js
+    at new NodeError (node:internal/errors:393:5)
+    at finalizeResolution (node:internal/modules/esm/resolve:323:11)
+    at moduleResolve (node:internal/modules/esm/resolve:916:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1124:11)
+    at nextResolve (node:internal/modules/esm/loader:163:28)
+    at ESMLoader.resolve (node:internal/modules/esm/loader:841:30)
+    at ESMLoader.getModuleJob (node:internal/modules/esm/loader:424:18)
+    at ESMLoader.import (node:internal/modules/esm/loader:525:22)
+    at importModuleDynamically (node:internal/modules/esm/translators:110:35)
+    at importModuleDynamicallyCallback (node:internal/process/esm_loader:35:14) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+
+

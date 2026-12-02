@@ -1,0 +1,30 @@
+
+> time-recorder@1.0.6 test
+> vitest run "tests/idgen.test.ts"
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90me:/project/time-recorder-master[39m
+
+2026-11-30T07:14:23.315Z vite-node:server:request /@vite/env
+2026-11-30T07:14:23.362Z vite-node:client:execute e:\@vite\env
+2026-11-30T07:14:23.368Z vite-node:client:native file:///e:/project/time-recorder-master/node_modules/vitest/dist/spy.js
+2026-11-30T07:14:23.407Z vite-node:client:native file:///E:/project/time-recorder-master/node_modules/vitest/dist/runners.js
+2026-11-30T07:14:23.415Z vite-node:server:request e:/project/time-recorder-master/tests/idgen.test.ts
+2026-11-30T07:14:23.441Z vite-node:client:execute e:\project\time-recorder-master\tests\idgen.test.ts
+2026-11-30T07:14:23.445Z vite-node:client:native file:///e:/project/time-recorder-master/node_modules/vitest/dist/index.js
+2026-11-30T07:14:23.574Z vite-node:server:request e:/project/time-recorder-master/src/idgen.ts
+2026-11-30T07:14:23.586Z vite-node:client:execute e:\project\time-recorder-master\src\idgen.ts
+ [33m❯[39m tests/idgen.test.ts [2m ([22m[2m0 test[22m[2m)[22m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/idgen.test.ts [2m[ tests/idgen.test.ts ][22m
+[31m[1mError[22m: No test suite found in file E:/project/time-recorder-master/tests/idgen.test.ts[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 15:14:22
+[2m   Duration [22m 686ms[2m (transform 47ms, setup 0ms, collect 173ms, tests 0ms, environment 0ms, prepare 136ms)[22m
+
