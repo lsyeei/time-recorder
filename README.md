@@ -7,7 +7,8 @@ An Obsidian plugin for **two-click time tracking**. Punch in what you're doing r
 ## Features · 功能
 
 - **Two-click punch-in** — open the grid, tap a category (or type a custom activity); the previous segment auto-closes. 两次点击打卡：打开九宫格点一下分类（也可输入自定义活动），上一段自动收尾。
-- **Timeline back-fill** — tap a gap on the 24-hour timeline to add a segment, tap a block to edit or delete; drag edges to resize on desktop. 时间轴补录：在 24 小时时间轴上点空隙补录、点色块编辑或删除，桌面端可拖动边缘调整时长。
+- **Timeline back-fill** — tap an empty area to punch in, tap a block to edit or delete, and drag edges to resize on desktop. Segments are stacked in order with wrapped text, a start-time label and a proportional progress bar; the body scrolls internally and returns to the edited block after save. 时间轴补录：点击空白区打卡，点击色块编辑或删除，桌面端可拖动边缘调整时长。段按顺序堆叠显示，文字自动换行，带 start 标签与时间占比进度条；内容超出时内部滚动，保存后自动定位到刚编辑的 block。
+- **Date navigation** — click the date title to open an Obsidian-style calendar picker; future dates are disabled, and today / yesterday are shown as labels. 日期导航：点击日期标题打开 Obsidian 风格日历选择器，未来日期不可选，并显示今天 / 昨天标签。
 - **Live summaries** — today / week / month breakdown by category with prev/next navigation; copy as a Markdown table. 实时汇总：今日 / 本周 / 本月按分类统计、支持前后翻页，可一键复制为 Markdown 表格。
 - **Monthly heatmap** — a calendar under the month summary: green depth = hours recorded that day, tap a cell for details. 月热力图：月汇总下方的月历视图，绿色深浅代表当天记录时长，点按查看详情。
 - **⚡ Flash note** — jump straight to the end of a chosen note from the punch-in grid, cursor ready to type. 闪记：从打卡面板一键跳到指定笔记末尾，光标就位、直接输入。
@@ -23,6 +24,19 @@ Obsidian → 设置 → 第三方插件 → 浏览 → 搜索 **"Time Recorder"*
 
 > **Android sync tip · 安卓同步提示**: Obsidian Sync does not sync community plugins by default — turn on *Sync → Sync configuration → Installed community plugins* on both devices. Obsidian Sync 默认不同步第三方插件，请在电脑和手机两端同时开启「同步 → 同步配置 → 已安装的第三方插件」。
 
+## Development · 本地开发
+
+```bash
+npm install
+npm run dev      # watch 模式，自动重建 main.js
+npm run build    # 类型检查 + 生产构建
+npm test         # 运行 Vitest 测试
+```
+
+开发加载方式：把项目根目录中的 `main.js`、`manifest.json` 和 `styles.css` 复制到 vault 的 `.obsidian/plugins/time-recorder/`，然后在 Obsidian 的第三方插件设置中启用。也可以使用目录联接直接指向项目根目录，便于 `npm run dev` 实时更新。
+
+To load a local build, copy `main.js`, `manifest.json` and `styles.css` into `.obsidian/plugins/time-recorder/` under your vault, then enable the plugin in Obsidian. A directory junction to the project root also works for live development.
+
 ## File format · 数据格式
 
 One Markdown file per day, one line per segment / 每天一个 Markdown 文件，每行一段：
@@ -37,8 +51,9 @@ An end time of `ing` means the segment is still open. Categories are inferred fr
 
 ## Recent development notes · 近期改动
 
-These changes are in the working tree and are not part of a published version yet.  
-以下改动目前在工作区中，尚未发布为正式版本。
+These changes are pushed to `master` but are not part of a published release yet.
+
+以下改动已推送到 `master`，但尚未发布为正式版本。
 
 - **Timeline layout · 时间轴布局** — Segment blocks are stacked from the previous block's bottom instead of being placed by absolute time; each block auto-sizes to wrapped text with a two-line minimum, shows the start time on the left, and renders a proportional progress bar at the bottom. `.tr-timeline-body` is now the internal scroll container, keeps its scroll position across renders, and scrolls to the edited block after save/drag. 时间轴色块改为按上一块下沿堆叠；文字自动换行并保持最小两行高度；左侧显示 start 标签，底部显示按时间占比计算的进度条。`.tr-timeline-body` 成为内部滚动容器，刷新时保留滚动位置，并在保存/拖拽后滚动到刚编辑的 block。
 - **Timeline gap filling · 时间轴补洞** — Segments are sorted by `start`; missing slots from `00:00` to the end of the visible range are filled with virtual segments (`categoryId: "other"`, `lineNumber: -1`). For today, the tail segment uses the in-progress marker; for past dates it ends at `24:00`. Clicking a virtual segment opens the editor in create mode so the new segment is actually appended to Markdown. 段按 `start` 升序排列；从 `00:00` 到范围末尾的空隙会补虚拟段（`categoryId: "other"`、`lineNumber: -1`）。当天尾部使用进行中标记，历史日期补到 `24:00`。点击虚拟段会以新建模式打开编辑器，确保内容写入 Markdown。
@@ -58,7 +73,7 @@ These changes are in the working tree and are not part of a published version ye
 - **1.0.1** (2026-07-15) — Compliance fixes from community review; automated CI releases. 社区审核合规修复；CI 自动发版。
 - **1.0.0** (2026-07-15) — Initial release: grid punch-in, timeline back-fill, summaries, undo, data guard. 首发：九宫格打卡、时间轴补录、汇总、撤销、数据守卫。
 
-Full changelog · 完整日志：[CHANGELOG](https://github.com/Louie-vibecoding/time-recorder/blob/master/CHANGELOG.md) / [Releases](https://github.com/Louie-vibecoding/time-recorder/releases)
+Full changelog · 完整日志：[CHANGELOG](https://github.com/lsyeei/time-recorder/blob/master/CHANGELOG.md) / [Releases](https://github.com/lsyeei/time-recorder/releases)
 
 ## License
 
