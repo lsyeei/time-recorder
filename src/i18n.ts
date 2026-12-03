@@ -157,9 +157,9 @@ const zh = {
   tlToday: "今天",
   tlYesterday: "昨天",
   // 汇总 TodaySummaryView
-  sumTabToday: "今天",
-  sumTabWeek: "本周",
-  sumTabMonth: "本月",
+  sumTabToday: "📅 日",
+  sumTabWeek: "📆 周",
+  sumTabMonth: "🗓️ 月",
   sumPrevDay: "‹ 昨天",
   sumTodayBtn: "今天",
   sumNextDay: "明天 ›",

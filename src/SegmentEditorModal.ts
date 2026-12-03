@@ -39,7 +39,7 @@ export class SegmentEditorModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass("tr-editor-modal");
-    // 只打标记，键盘高度由 Obsidian 的 --keyboard-height 提供，JS 不覆盖
+    // 键盘高度由 Obsidian 的 --keyboard-height 提供
     this.modalEl.classList.add("tr-editor-keyboard-modal");
 
     contentEl.createEl("h3", {
