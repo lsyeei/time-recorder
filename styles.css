@@ -208,6 +208,7 @@
 /* === Timeline View === */
 .tr-timeline-container {
   padding: var(--size-4-4);
+  padding-top:0;
   /* 滚动交给 .tr-timeline-body，避免外层与内层双滚动条 */
   overflow-y: hidden;
   height: 100%;
@@ -218,7 +219,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--size-4-2);
-  margin-bottom: var(--size-4-4);
+  margin-bottom: var(--size-4-1);
   padding-bottom: var(--size-4-2);
   border-bottom: 1px solid var(--background-modifier-border);
 }
@@ -248,7 +249,7 @@
   overflow-x: hidden;
   overscroll-behavior: contain;
   /* 底部留白，确保最底刻度标签完整可见、不被容器边缘裁掉 */
-  margin-bottom: 3em;
+  margin-bottom: 2em;
 }
 
 .tr-hour-row {
@@ -313,7 +314,11 @@
   word-break: break-word;
   line-height: 1.5;
 }
-
+.tr-segment-text .segment-min-span{
+  color: var(--text-faint);
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+}
 /* block 外部左侧的 start 标签（与 block 的 top 对齐） */
 .tr-segment-start-label {
   position: absolute;

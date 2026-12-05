@@ -2,7 +2,7 @@ import { ItemView, WorkspaceLeaf, Platform, Notice, setIcon} from "obsidian";
 import { TimeRecorderSettings, Segment } from "./types";
 import { RecordsFileManager } from "./recordsFile";
 import { getTodayDateString, addDays, parseDateString } from "./date";
-import { parseHHMM, formatHHMM, nowHHMM, isOpenEnd, getOpenEnd } from "./time";
+import { parseHHMM, formatHHMM, nowHHMM, isOpenEnd, getOpenEnd, minutesDiff, formatDuration} from "./time";
 import { formatSegmentLine, replaceLine } from "./parser";
 import { SegmentEditorModal } from "./SegmentEditorModal";
 import { segmentColor } from "./segmentColor";
@@ -262,8 +262,8 @@ export class TimelineView extends ItemView {
         filled.push(seg);
         coveredUntil = Math.max(coveredUntil, endMin);
       }
-      if (coveredUntil < rangeEndMin) {
-        if(rangeEndMin < 24 * 60){
+      if (coveredUntil <= rangeEndMin && rangeEndMin < 24 * 60) {
+        // if(rangeEndMin < 24 * 60){
           filled.push({
             start: timeText(coveredUntil),
             end: getOpenEnd(),
@@ -271,9 +271,9 @@ export class TimelineView extends ItemView {
             categoryId: "other",
             lineNumber: -1, 
           });
-        }else{
-          filled.push(makeGap(coveredUntil, rangeEndMin));
-        }
+        // }else{
+        //   filled.push(makeGap(coveredUntil, rangeEndMin));
+        // }
       }
       return filled;
     };
@@ -332,7 +332,15 @@ export class TimelineView extends ItemView {
 
     const cat = this.settings.categories.find((c) => c.id === seg.categoryId);
     const textEl = block.createDiv({ cls: "tr-segment-text" });
-    textEl.setText(`${cat?.emoji ?? "❓"} ${seg.activity} (${seg.start}-${seg.end})`);
+    const mins = formatDuration(minutesDiff(seg.start, seg.end));
+    // textEl.setText(`${cat?.emoji ?? "❓"} ${seg.activity} ${mins} (${seg.start}-${seg.end})`);
+    textEl.createSpan({ text: `${cat?.emoji ?? "❓"} ${seg.activity}` });
+    const minSpan = textEl.createSpan({text: `${mins}`});
+    minSpan.className="segment-min-span";
+    // minSpan.style.marginLeft = "4px";
+    // minSpan.style.marginRight = "2px";
+    // minSpan.style.color = "var(--tr-color-base-50)";
+    textEl.createSpan({text: `(${seg.start}-${seg.end})`});
 
     block.dataset.lineNumber = String(seg.lineNumber);
 

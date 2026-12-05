@@ -2,10 +2,13 @@
  * @Author: lishiying lsyeei@163.com
  * @Date: 2026-11-29 20:24:08
  * @LastEditors: lishiying lsyeei@163.com
- * @LastEditTime: 2026-12-02 19:12:53
+ * @LastEditTime: 2026-12-05 20:07:14
  * @FilePath: \time-recorder-master\src\time.ts
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
+
+import { t } from "./i18n";
+
 /** Parse "HH:MM" → total minutes since midnight. Returns NaN on invalid. */
 export function parseHHMM(s: string): number {
   if (s === "24:00") return 24 * 60; // true midnight end, allowed as a special case
@@ -38,10 +41,16 @@ export function minutesDiff(start: string, end: string): number {
 
 /** Format minute count as "Xh Ymin" or "Ymin" if under an hour. */
 export function formatDuration(totalMinutes: number): string {
-  if (totalMinutes < 60) return `${totalMinutes}min`;
+  const unit_h = t("txHour");
+  const unit_m = t("txMinute");
+  if (totalMinutes === 0) return "";
+  if (totalMinutes < 60) return `${totalMinutes} ${unit_m}`;
   const h = Math.floor(totalMinutes / 60);
   const m = totalMinutes % 60;
-  return `${h}h ${m}min`;
+  if(m === 0){
+    return `${h} ${unit_h}`;
+  }
+  return `${h} ${unit_h} ${m} ${unit_m}`;
 }
 
 /** Current wall-clock time as "HH:MM". */

@@ -184,6 +184,10 @@ const zh = {
   heatDayEmpty: "{date}：未记录",
   copied: "已复制到剪贴板 ✅",
   copyFailed: "复制失败：",
+  //文本
+  txHour: "小时",
+  txMinute: "分钟",
+  txSecond: "秒",
 };
 
 const en: typeof zh = {
@@ -286,6 +290,10 @@ const en: typeof zh = {
   heatDayEmpty: "{date}: no records",
   copied: "Copied to clipboard ✅",
   copyFailed: "Copy failed: ",
+  //文本
+  txHour: "h",
+  txMinute: "m",
+  txSecond: "s",
 };
 
 const ja: typeof zh = {
@@ -390,6 +398,10 @@ const ja: typeof zh = {
   heatDayEmpty: "{date}：未記録",
   copied: "クリップボードにコピーしました ✅",
   copyFailed: "コピーに失敗しました：",
+  //文本
+  txHour: "時間",
+  txMinute: "分",
+  txSecond: "秒",
 };
 
 const ko: typeof zh = {
@@ -494,6 +506,10 @@ const ko: typeof zh = {
   heatDayEmpty: "{date}: 기록 없음",
   copied: "클립보드에 복사했습니다 ✅",
   copyFailed: "복사 실패: ",
+  //文本
+  txHour: "시간",
+  txMinute: "분",
+  txSecond: "초",
 };
 
 export const STRINGS: Record<Lang, typeof zh> = { zh, en, ja, ko };
