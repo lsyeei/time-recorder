@@ -263,7 +263,6 @@ export class TimelineView extends ItemView {
         coveredUntil = Math.max(coveredUntil, endMin);
       }
       if (coveredUntil <= rangeEndMin && rangeEndMin < 24 * 60) {
-        // if(rangeEndMin < 24 * 60){
           filled.push({
             start: timeText(coveredUntil),
             end: getOpenEnd(),
@@ -271,9 +270,6 @@ export class TimelineView extends ItemView {
             categoryId: "other",
             lineNumber: -1, 
           });
-        // }else{
-        //   filled.push(makeGap(coveredUntil, rangeEndMin));
-        // }
       }
       return filled;
     };
