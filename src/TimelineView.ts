@@ -272,7 +272,7 @@ export class TimelineView extends ItemView {
             categoryId: "other",
             lineNumber: -1, 
           });
-      }else if (rangeEndMin === 24 * 60 && (segments.length === 0 || (!isOpenEnd(lastEndMin) && coveredUntil <= rangeEndMin))) {
+      }else if (rangeEndMin === 24 * 60 && (segments.length === 0 || (!isOpenEnd(lastEndMin) && coveredUntil < rangeEndMin))) {
         filled.push(makeGap(coveredUntil, rangeEndMin));
       }
       return filled;
