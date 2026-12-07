@@ -255,14 +255,16 @@ export class TimelineView extends ItemView {
 
       const filled: Segment[] = [];
       let coveredUntil = 0; // 从 00:00 开始，记录已连续覆盖到的分钟数
+      let lastEndMin = "";
       for (const { seg, startMin, endMin } of inRange) {
         if (coveredUntil < startMin) {
           filled.push(makeGap(coveredUntil, startMin));
         }
+        lastEndMin = seg.end;
         filled.push(seg);
         coveredUntil = Math.max(coveredUntil, endMin);
       }
-      if (coveredUntil <= rangeEndMin && rangeEndMin < 24 * 60) {
+      if (segments.length === 0 || (!isOpenEnd(lastEndMin) && coveredUntil <= rangeEndMin && rangeEndMin < 24 * 60)) {
           filled.push({
             start: timeText(coveredUntil),
             end: getOpenEnd(),
