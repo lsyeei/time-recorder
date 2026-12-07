@@ -255,14 +255,16 @@ export class TimelineView extends ItemView {
 
       const filled: Segment[] = [];
       let coveredUntil = 0; // 从 00:00 开始，记录已连续覆盖到的分钟数
+      let lastEndMin = "";
       for (const { seg, startMin, endMin } of inRange) {
         if (coveredUntil < startMin) {
           filled.push(makeGap(coveredUntil, startMin));
         }
+        lastEndMin = seg.end;
         filled.push(seg);
         coveredUntil = Math.max(coveredUntil, endMin);
       }
-      if (coveredUntil <= rangeEndMin && rangeEndMin < 24 * 60) {
+      if (rangeEndMin < 24 * 60 && (segments.length === 0 || (!isOpenEnd(lastEndMin) && coveredUntil <= rangeEndMin))) {
           filled.push({
             start: timeText(coveredUntil),
             end: getOpenEnd(),
@@ -270,6 +272,8 @@ export class TimelineView extends ItemView {
             categoryId: "other",
             lineNumber: -1, 
           });
+      }else if (rangeEndMin === 24 * 60 && (segments.length === 0 || (!isOpenEnd(lastEndMin) && coveredUntil <= rangeEndMin))) {
+        filled.push(makeGap(coveredUntil, rangeEndMin));
       }
       return filled;
     };
@@ -328,14 +332,15 @@ export class TimelineView extends ItemView {
 
     const cat = this.settings.categories.find((c) => c.id === seg.categoryId);
     const textEl = block.createDiv({ cls: "tr-segment-text" });
-    const mins = formatDuration(minutesDiff(seg.start, seg.end));
+    let endTime = seg.end;
+    if (isOpenEnd(seg.end)) {
+      endTime = this.currentDate === getTodayDateString() ? nowHHMM() : "24:00";
+    }
+    let mins = formatDuration(minutesDiff(seg.start, endTime));
     // textEl.setText(`${cat?.emoji ?? "❓"} ${seg.activity} ${mins} (${seg.start}-${seg.end})`);
     textEl.createSpan({ text: `${cat?.emoji ?? "❓"} ${seg.activity}` });
     const minSpan = textEl.createSpan({text: `${mins}`});
     minSpan.className="segment-min-span";
-    // minSpan.style.marginLeft = "4px";
-    // minSpan.style.marginRight = "2px";
-    // minSpan.style.color = "var(--tr-color-base-50)";
     textEl.createSpan({text: `(${seg.start}-${seg.end})`});
 
     block.dataset.lineNumber = String(seg.lineNumber);

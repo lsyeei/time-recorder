@@ -115,6 +115,20 @@ export default class TimeRecorderPlugin extends Plugin {
       name: "Flash note (jump to note end)",
       callback: () => void openFlashNote(this.app, this),
     });
+    // 监听活动面板（leaf）变化：切换笔记、点击不同标签页时触发
+    this.registerEvent(
+      this.app.workspace.on('active-leaf-change', (leaf: WorkspaceLeaf | null) => {
+        if (leaf) {
+          if (leaf.view instanceof TimelineView) {
+            leaf.view.render();
+          }
+        }
+      })
+    );
+    // 当 Obsidian 窗口重新获得焦点（用户切回）时触发
+    this.registerDomEvent(window, 'focus', () => {
+      this.refreshAll();
+    });
   }
 
   onunload() {
