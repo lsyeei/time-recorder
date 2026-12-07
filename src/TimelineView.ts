@@ -283,25 +283,6 @@ export class TimelineView extends ItemView {
     return sortAndFillSegments(segments, rangeEndMin);
   }
   
-  // private handleEmptySlotClick(yPx: number, day: { segments: Segment[] }) {
-  //   const clickedMin = Math.floor((yPx / PIXELS_PER_HOUR) * 60);
-  //   const isToday = this.currentDate === getTodayDateString();
-  //   const { start, end } = emptySlotFill(clickedMin, day.segments, {
-  //     isToday,
-  //     nowMin: parseHHMM(nowHHMM()),
-  //   });
-
-  //   const editor = new SegmentEditorModal(
-  //     this.app,
-  //     this.settings,
-  //     this.recordsFile,
-  //     this.currentDate,
-  //     { kind: "new", start, end },
-  //     () => void this.refreshAfterSave(),
-  //   );
-  //   editor.open();
-  // }
-
   private renderSegmentBlock(parent: HTMLElement, seg: Segment) {
     const startMin = parseHHMM(seg.start);
     // 进行中段：看今天 → 渲染到此刻；看历史/未来某天 → 渲染到午夜（24:00）
@@ -337,7 +318,7 @@ export class TimelineView extends ItemView {
       endTime = this.currentDate === getTodayDateString() ? nowHHMM() : "24:00";
     }
     let mins = formatDuration(minutesDiff(seg.start, endTime));
-    // textEl.setText(`${cat?.emoji ?? "❓"} ${seg.activity} ${mins} (${seg.start}-${seg.end})`);
+    
     textEl.createSpan({ text: `${cat?.emoji ?? "❓"} ${seg.activity}` });
     const minSpan = textEl.createSpan({text: `${mins}`});
     minSpan.className="segment-min-span";
