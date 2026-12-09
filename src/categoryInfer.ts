@@ -1,3 +1,11 @@
+/*
+ * @Author: lishiying lsyeei@163.com
+ * @Date: 2026-11-29 20:24:08
+ * @LastEditors: lishiying lsyeei@163.com
+ * @LastEditTime: 2026-12-09 20:37:26
+ * @FilePath: \time-recorder-master\src\categoryInfer.ts
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
 import { Category } from "./types";
 
 /**
@@ -32,5 +40,13 @@ export function inferCategoryId(activity: string, categories: Category[]): strin
     }
   }
 
+  // 4. regular match
+  for (const c of categories) {
+    const aliases = c.aliases ?? [];
+    for (const alias of aliases) {
+      const key = alias.trim().toLowerCase();
+      if (a.match(key)) return c.id;
+    }
+  }
   return "other";
 }
