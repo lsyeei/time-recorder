@@ -126,6 +126,8 @@
   width: 100%;
   padding: var(--size-4-2);
   font-size: var(--font-ui-medium);
+  border: solid 1px var(--text-normal);
+  border-radius: var(--radius-m);
 }
 
 .tr-form-buttons {
